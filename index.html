@@ -405,6 +405,59 @@
     #nav:not(.scrolled) .nav-hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
 
     /* ============================================================
+       RÖRELSE — rullande textband, inglidning vid scroll, scrollpil
+    ============================================================ */
+    .ticker-wrap { position: relative; z-index: 3; overflow: hidden; padding: 22px 0; margin: -22px 0; pointer-events: none; }
+    .ticker {
+      width: 112%; margin-left: -6%;
+      background: var(--terracotta); color: var(--cream);
+      border-top: 2px solid var(--charcoal); border-bottom: 2px solid var(--charcoal);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      rotate: -1.6deg; overflow: hidden; white-space: nowrap;
+    }
+    .ticker.ticker-alt { background: var(--paper); color: var(--charcoal); rotate: 1.2deg; }
+    .ticker-track { display: inline-flex; animation: zz-marquee 38s linear infinite; }
+    .ticker.ticker-alt .ticker-track { animation-direction: reverse; animation-duration: 44s; }
+    .ticker-track span {
+      font-family: var(--sans); font-weight: 800; font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase;
+      padding: 15px 0; display: inline-flex; align-items: center;
+    }
+    .ticker-track span::after { content: '✦'; margin: 0 26px; font-size: 12px; opacity: 0.8; }
+    @keyframes zz-marquee { to { transform: translateX(-50%); } }
+
+    /* Scrollpil i videon */
+    .hero-scroll {
+      position: absolute; left: 50%; bottom: 18px; z-index: 2; translate: -50% 0;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      font-family: var(--sans); font-size: 10px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
+      color: var(--cream); opacity: 0.85; text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+    }
+    .hero-scroll svg { animation: zz-bob 1.8s ease-in-out infinite; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6)); }
+    @keyframes zz-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 7px; } }
+    #hero { padding-bottom: 96px; }
+    #hero .hero-sub, #hero .hero-hours { animation: zz-rise 1s cubic-bezier(.2,.7,.2,1) both; }
+    #hero .hero-hours { animation-delay: 0.25s; }
+
+    /* Inglidning när man scrollar — bara när JS körs, annars syns allt direkt */
+    html.zz-js .zz-reveal:not(.zz-in) { opacity: 0; }
+    .zz-reveal.zz-in { animation: zz-rise 0.95s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--zz-d, 0s); }
+    .zz-reveal.zz-tilt.zz-in { animation-name: zz-drop; }
+    .zz-reveal.zz-track.zz-in { animation-name: zz-track; animation-duration: 1.2s; }
+    @keyframes zz-rise  { from { opacity: 0; translate: 0 48px; } }
+    @keyframes zz-drop  { from { opacity: 0; translate: 0 70px; rotate: -5deg; scale: 0.94; } }
+    @keyframes zz-track { from { opacity: 0; letter-spacing: 0.6em; filter: blur(6px); } }
+
+    @media (max-width: 900px) {
+      #hero { padding-bottom: 84px; }
+      .ticker-track span { font-size: 12px; padding: 12px 0; }
+      .ticker-track span::after { margin: 0 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track, .hero-scroll svg, #hero .hero-sub, #hero .hero-hours, .zz-reveal.zz-in { animation: none !important; }
+      html.zz-js .zz-reveal:not(.zz-in) { opacity: 1; }
+    }
+
+    /* ============================================================
        MOBILE MENU OVERLAY
        Olive background, large Cormorant links, centered
     ============================================================ */
@@ -1728,7 +1781,14 @@
         <span class="hero-hours-item"><span class="hero-hours-label">Ons–Lör</span><span class="hero-hours-time">11:00–01:00</span></span>
       </a>
     </div>
+    <a href="#meny-preview" class="hero-scroll" aria-label="Scrolla ner till menyn">Scrolla
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
   </section>
+
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker"><div class="ticker-track"><span>Öl · Vin · Skål</span><span>Asian comfort food</span><span>Dagens bowl från 99 kr</span><span>Stockholms billigaste Guinness</span><span>Ramen · Poke · Cocktails</span><span>Mitt på Medis</span><span>Öl · Vin · Skål</span><span>Asian comfort food</span><span>Dagens bowl från 99 kr</span><span>Stockholms billigaste Guinness</span><span>Ramen · Poke · Cocktails</span><span>Mitt på Medis</span><span>Öl · Vin · Skål</span><span>Asian comfort food</span><span>Dagens bowl från 99 kr</span><span>Stockholms billigaste Guinness</span><span>Ramen · Poke · Cocktails</span><span>Mitt på Medis</span><span>Öl · Vin · Skål</span><span>Asian comfort food</span><span>Dagens bowl från 99 kr</span><span>Stockholms billigaste Guinness</span><span>Ramen · Poke · Cocktails</span><span>Mitt på Medis</span></div></div>
+  </div>
 
   <!-- ============================================================
        MENY PREVIEW — hela menyn direkt efter hero
@@ -1842,8 +1902,6 @@
       </div>
     </div>
     <div class="hero-backdrop"></div>
-    <p class="food-galleri-eyebrow">på riktigt</p>
-    <h2 class="food-galleri-heading">SÅ HÄR SER DET UT</h2>
   </section>
 
   <!-- ============================================================
@@ -2068,6 +2126,10 @@ Ni bestämmer anledningen - vi fixar resten.</div>
   <!-- ============================================================
        FOOTER
   ============================================================ -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker ticker-alt"><div class="ticker-track"><span>Inga bokningar – bara låga trösklar</span><span>After work varje dag</span><span>Takeaway & catering</span><span>Medborgarplatsen 3</span><span>Öl · Vin · Skål</span><span>Följ @zazha.sthlm</span><span>Inga bokningar – bara låga trösklar</span><span>After work varje dag</span><span>Takeaway & catering</span><span>Medborgarplatsen 3</span><span>Öl · Vin · Skål</span><span>Följ @zazha.sthlm</span><span>Inga bokningar – bara låga trösklar</span><span>After work varje dag</span><span>Takeaway & catering</span><span>Medborgarplatsen 3</span><span>Öl · Vin · Skål</span><span>Följ @zazha.sthlm</span><span>Inga bokningar – bara låga trösklar</span><span>After work varje dag</span><span>Takeaway & catering</span><span>Medborgarplatsen 3</span><span>Öl · Vin · Skål</span><span>Följ @zazha.sthlm</span></div></div>
+  </div>
+
   <footer>
     <div class="hero-slideshow" aria-hidden="true">
       <div class="hero-slide hero-mosaic mosaic-sm-1 active">
@@ -2102,6 +2164,43 @@ Ni bestämmer anledningen - vi fixar resten.</div>
     // --- Footer copyright year ---
     const footerYear = document.getElementById('footer-year');
     if (footerYear) footerYear.textContent = new Date().getFullYear();
+
+    // --- Rörelse: element glider in när de kommer in i bild ---
+    (function () {
+      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const groups = {
+        'zz-track': '#meny-preview .meny-preview-heading, .food-galleri-heading, .lokal-heading',
+        'zz-tilt':  '.poster-card, .meny-preview-frame, .concept-photo-frame, .lokal-hero-img, .guinness-img, .events-photo, .hitta-map',
+        '':         '.meny-preview-eyebrow, .food-galleri-eyebrow, .lokal-eyebrow, .meny-preview-link, .behold-wrap, .spotify-embed, .dagens-bowl-heading'
+      };
+      const els = new Set();
+      for (const [cls, sel] of Object.entries(groups)) {
+        document.querySelectorAll(sel).forEach(el => {
+          if (els.has(el) || el.closest('#hero')) return;
+          // Hoppa över sådant som redan syns när sidan laddas
+          if (el.getBoundingClientRect().top < innerHeight) return;
+          el.classList.add('zz-reveal'); if (cls) el.classList.add(cls); els.add(el);
+        });
+      }
+      document.documentElement.classList.add('zz-js');
+      const io = new IntersectionObserver(entries => {
+        const entering = entries.filter(e => e.isIntersecting).map(e => e.target)
+          .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+        entering.forEach((el, i) => { el.style.setProperty('--zz-d', (i * 0.12) + 's'); el.classList.add('zz-in'); io.unobserve(el); });
+      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+      els.forEach(el => io.observe(el));
+      // Snabb scroll/hopp via länk: visa allt man redan passerat
+      let ticking = false;
+      addEventListener('scroll', () => {
+        if (ticking) return; ticking = true;
+        requestAnimationFrame(() => {
+          ticking = false;
+          els.forEach(el => {
+            if (!el.classList.contains('zz-in') && el.getBoundingClientRect().top < innerHeight * 0.9) { el.classList.add('zz-in'); io.unobserve(el); els.delete(el); }
+          });
+        });
+      }, { passive: true });
+    })();
 
     // --- Bakgrundsbildspel — ett per sektion, oberoende och osynkat ---
     function initSlideshow(container, baseInterval, randomStart) {
