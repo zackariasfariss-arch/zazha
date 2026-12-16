@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/takeaway.html",
+      "destination": "/bestall.html",
+      "permanent": true
+    },
+    {
+      "source": "/takeaway",
+      "destination": "/bestall.html",
+      "permanent": true
+    }
+  ]
+}

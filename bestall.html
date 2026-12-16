@@ -115,6 +115,20 @@
   </style>
   <link rel="stylesheet" href="site-nav.css">
   <link rel="stylesheet" href="bestall.css">
+  <style>
+    /* Hemkörning via andra appar — längst ner på beställningssidan */
+    .o-delivery { max-width: 1120px; margin: 56px auto 0; }
+    .o-delivery .o-other { margin: 0 0 18px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; }
+    .o-plats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .o-plat { display: flex; flex-direction: column; gap: 6px; padding: 22px 20px; text-align: center; color: #F5F0E8;
+      background: rgba(10, 8, 6, 0.78); border: 1px solid rgba(245, 240, 232, 0.16); border-radius: 10px;
+      transition: transform 0.2s ease, border-color 0.2s ease; }
+    .o-plat:hover { transform: translateY(-4px); border-color: #B85C38; }
+    .o-plat-name { font-weight: 700; font-size: 15px; letter-spacing: 0.04em; }
+    .o-plat-desc { font-size: 12px; line-height: 1.5; color: #C4A882; }
+    .o-plat-go { margin-top: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #e8a37f; }
+    @media (max-width: 900px) { .o-plats { grid-template-columns: repeat(2, 1fr); } }
+  </style>
 </head>
 <body>
 
@@ -134,7 +148,7 @@
         </div>
       </li>
       <li><a href="meny.html">Meny</a></li>
-      <li><a href="takeaway.html">Takeaway</a></li>
+      <li><a href="bestall.html">Takeaway</a></li>
       <li><a href="catering.html">Catering</a></li>
       <li><a href="index.html#events">Events</a></li>
       <li><a href="index.html#hitta-oss">Kontakt</a></li>
@@ -153,7 +167,7 @@
     <a href="index.html#concept">Om oss</a>
     <a href="zazha-in-action.html">ZAZHA in Action</a>
     <a href="meny.html">Meny</a>
-    <a href="takeaway.html">Takeaway</a>
+    <a href="bestall.html">Takeaway</a>
     <a href="catering.html">Catering</a>
     <a href="index.html#events">Events</a>
     <a href="index.html#hitta-oss">Kontakt</a>
@@ -174,7 +188,15 @@
       <p class="o-loading">Hämtar menyn…</p>
     </div>
     <noscript><p class="o-loading">Slå på JavaScript för att beställa här, eller ring 073-064 00 29.</p></noscript>
-    <p class="o-other">Hellre hemkörning? <a href="takeaway.html">Foodora, Wolt och Uber Eats</a></p>
+    <section class="o-delivery" aria-label="Hemkörning">
+      <p class="o-other">Hellre hemkörning?</p>
+      <div class="o-plats">
+        <a class="o-plat" href="https://www.pong.se/pong-app.html" target="_blank" rel="noopener"><span class="o-plat-name">Pong-appen</span><span class="o-plat-desc">Direkt från ZAZHA, snabbast till din dörr.</span><span class="o-plat-go">Öppna app →</span></a>
+        <a class="o-plat" href="https://www.foodora.se/restaurant/kghp/zazha-asian-bistro-and-bar" target="_blank" rel="noopener"><span class="o-plat-name">Foodora</span><span class="o-plat-desc">Hemkörning eller upphämtning.</span><span class="o-plat-go">Beställ →</span></a>
+        <a class="o-plat" href="https://wolt.com/sv/swe/stockholm/restaurant/zazha-asian-bistro-bar-1" target="_blank" rel="noopener"><span class="o-plat-name">Wolt</span><span class="o-plat-desc">Hemkörning eller upphämtning.</span><span class="o-plat-go">Beställ →</span></a>
+        <a class="o-plat" href="https://www.ubereats.com/se/store/zazha/8fIjsHxzWKCdJzda59zyYw" target="_blank" rel="noopener"><span class="o-plat-name">Uber Eats</span><span class="o-plat-desc">Hemkörning eller upphämtning.</span><span class="o-plat-go">Beställ →</span></a>
+      </div>
+    </section>
   </main>
 
   <!-- FOOTER -->
