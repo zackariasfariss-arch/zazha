@@ -290,3 +290,14 @@
 .nav-hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .nav-hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 #menu-close { display: none; }
+
+/* ---- Beställ & hämta: stor stämpelknapp på meny- och takeawaysidan ---- */
+.order-cta {
+  display: inline-block; margin-top: 26px; padding: 16px 34px;
+  background: #B85C38; color: #F5F0E8; border: 2px solid #2C2A22;
+  font-family: 'Hanken Grotesk', system-ui, sans-serif; font-weight: 800; font-size: 14px;
+  letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none;
+  transform: rotate(-2deg); box-shadow: 3px 3px 0 rgba(0,0,0,0.55);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.order-cta:hover { background: #8f3a20; transform: rotate(0deg) scale(1.04); }
