@@ -314,10 +314,8 @@
 }
 
 /* ============================================================
-   Menyernas röda + menytypsnitt (Bebas Neue) + menyraden följer inte med vid scroll
+   Menyernas röda + menytypsnitt (Bebas Neue) 
 ============================================================ */
-#nav { position: absolute; }
-body:has(#mobile-menu.open) #nav { position: fixed; }
 .nav-info-hours, #nav .nav-links a:hover, .dropdown a:hover, #mobile-menu a:hover { color: #e5554a; }
 #nav .nav-links a, .dropdown a, #mobile-menu a {
   font-family: 'Bebas Neue', 'Arial Narrow', sans-serif; font-weight: 400; letter-spacing: 0.06em;
@@ -328,3 +326,21 @@ body:has(#mobile-menu.open) #nav { position: fixed; }
 #mobile-menu { gap: 14px; justify-content: safe center; padding-top: 96px; }
 #nav .nav-cta { font-size: 18px !important; font-weight: 400 !important; letter-spacing: 0.06em !important; padding: 9px 22px 7px; }
 #mobile-menu a.mobile-order { font-size: 26px; padding: 10px 28px 7px; margin-bottom: 10px; }
+
+/* ============================================================
+   Rå gatufont: Rubik Dirt på menyer, rubriker, knappar och textband.
+   Brödtext och små etiketter behåller Hanken Grotesk. Menyaffischen
+   på beställningssidan (#order) behåller sitt eget utseende.
+============================================================ */
+:is(h1, h2, h3, .page-title, .meny-page-title, .footer-wordmark,
+    #nav .nav-links a, .dropdown a, #mobile-menu a, .nav-cta, .hero-order, .order-cta,
+    .boka-mail-btn, .concept-meny-btn, .events-contact-btn, .meny-preview-link, .meny-section-link, .ta-order-link,
+    .ticker-track span, .ta-direct-heading):not(#order *) {
+  font-family: 'Rubik Dirt', 'Bebas Neue', Impact, sans-serif !important;
+  font-weight: 400 !important; font-style: normal !important; letter-spacing: 0.02em !important;
+}
+#nav .nav-links a, .dropdown a { font-size: 15px !important; }
+#nav .nav-cta { font-size: 15px !important; padding: 10px 20px 8px; }
+#mobile-menu a { font-size: 25px !important; }
+#mobile-menu a.mobile-order { font-size: 21px !important; }
+@media (min-width: 901px) and (max-width: 1100px) { #nav .nav-links a, #nav .nav-cta { font-size: 13.5px !important; } #nav .nav-links { gap: 16px !important; } }
