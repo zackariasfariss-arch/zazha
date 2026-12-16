@@ -19,7 +19,7 @@
   <link rel="canonical" href="https://zazha.se/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Hanken+Grotesk:wght@300;400;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Hanken+Grotesk:wght@300;400;700;800&display=swap">
   <meta name="description" content="Asiatisk bistro & bar på Medborgarplatsen, Södermalm. Ramen-inspirerade skålar, poke bowls och asiatisk gatumat till lunch, middag och after work. Stockholms billigaste Guinness. Öppet alla dagar.">
   <meta name="keywords" content="asiatisk mat södermalm, asiatisk restaurang södermalm, god mat södermalm, ramen södermalm, ramen stockholm, poke bowl södermalm, poke bowl stockholm, asiatisk gatumat stockholm, lunch södermalm, bra lunch södermalm, billig lunch södermalm, bästa lunchen södermalm, restaurang medborgarplatsen, bar medborgarplatsen, after work södermalm, bistro södermalm, guinness stockholm, billigaste guinness stockholm, ZAZHA">
 
@@ -173,7 +173,7 @@
       --cream:      #F5F0E8;
       --charcoal:   #2C2A22;
       --olive:      #3A4E28;
-      --terracotta: #B85C38;
+      --terracotta: #96140f;
       --sage:       #6B7D4A;
       --sand:       #C4A882;
       --paper:      #EBDDBE;
@@ -231,7 +231,7 @@
       background-color: #1c1a15;
       background-image:
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E"),
-        radial-gradient(ellipse at 94% 0%, rgba(184,92,56,0.28), transparent 60%);
+        radial-gradient(ellipse at 94% 0%, rgba(150, 20, 15,0.28), transparent 60%);
       background-blend-mode: overlay, normal;
       border-bottom: 3px solid var(--terracotta);
       box-shadow: 0 6px 18px rgba(0,0,0,0.35);
@@ -309,7 +309,7 @@
       box-shadow: 3px 3px 0 rgba(0,0,0,0.4);
       transition: background 0.2s !important, transform 0.2s !important;
     }
-    .nav-cta:hover { background: #8f3a20 !important; opacity: 1 !important; transform: rotate(0deg) scale(1.04); }
+    .nav-cta:hover { background: #74100c !important; opacity: 1 !important; transform: rotate(0deg) scale(1.04); }
 
     /* ---- Dropdown curtain (Mat & Dryck) ---- */
     .has-dropdown { position: relative; }
@@ -434,12 +434,12 @@
       transition: transform 0.2s ease, background 0.2s ease;
       animation: zz-rise 1s cubic-bezier(.2,.7,.2,1) both;
     }
-    .hero-order:hover { background: #8f3a20; transform: rotate(0deg) scale(1.04); }
+    .hero-order:hover { background: #74100c; transform: rotate(0deg) scale(1.04); }
     @media (max-width: 900px) { .hero-order { font-size: 14px; padding: 16px 34px; } }
 
     /* Beställ & hämta — först i mobilmenyn */
-    #mobile-menu a.mobile-order { background: #B85C38; color: #F5F0E8; padding: 12px 30px; border: 2px solid #2C2A22; transform: rotate(-2deg); box-shadow: 3px 3px 0 rgba(0,0,0,0.5); font-size: 22px; margin-bottom: 6px; }
-    #mobile-menu a.mobile-order:hover { color: #F5F0E8; background: #8f3a20; }
+    #mobile-menu a.mobile-order { background: #96140f; color: #F5F0E8; padding: 12px 30px; border: 2px solid #2C2A22; transform: rotate(-2deg); box-shadow: 3px 3px 0 rgba(0,0,0,0.5); font-size: 22px; margin-bottom: 6px; }
+    #mobile-menu a.mobile-order:hover { color: #F5F0E8; background: #74100c; }
 
 /* Smala datorskärmar: få plats med Beställ & hämta utan radbrytning */
     @media (min-width: 901px) and (max-width: 1180px) {
@@ -491,8 +491,8 @@
       background-color: #1c1a15;
       background-image:
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E"),
-        radial-gradient(ellipse at 85% 10%, rgba(184,92,56,0.3), transparent 55%),
-        radial-gradient(ellipse at 10% 90%, rgba(184,92,56,0.22), transparent 55%);
+        radial-gradient(ellipse at 85% 10%, rgba(150, 20, 15,0.3), transparent 55%),
+        radial-gradient(ellipse at 10% 90%, rgba(150, 20, 15,0.22), transparent 55%);
       background-blend-mode: overlay, normal, normal;
       border-top: 4px solid var(--terracotta);
       display: flex;
@@ -1729,6 +1729,24 @@
       .hero-title { font-size: 48px; }
       .hero-sub   { font-size: 11px; }
     }
+    /* Röd text på mörk bakgrund: ljusare rött så den går att läsa */
+    .nav-info-hours, .nav-links a:hover, .dropdown a:hover, #mobile-menu a:hover, .meny-preview-eyebrow, .lokal-eyebrow, .food-galleri-eyebrow { color: #e5554a; }
+
+    /* ============================================================
+       Menyernas röda + menytypsnitt (Bebas Neue) + menyraden följer inte med vid scroll
+    ============================================================ */
+    #nav { position: absolute; }
+    body:has(#mobile-menu.open) #nav { position: fixed; }
+    .nav-info-hours, #nav .nav-links a:hover, .dropdown a:hover, #mobile-menu a:hover { color: #e5554a; }
+    #nav .nav-links a, .dropdown a, #mobile-menu a {
+      font-family: 'Bebas Neue', 'Arial Narrow', sans-serif; font-weight: 400; letter-spacing: 0.06em;
+    }
+    #nav .nav-links a { font-size: 18px; }
+    .dropdown a { font-size: 18px; }
+    #mobile-menu a { font-size: 30px; line-height: 1.05; }
+#mobile-menu { gap: 14px; justify-content: safe center; padding-top: 96px; }
+    #nav .nav-cta { font-size: 18px !important; font-weight: 400 !important; letter-spacing: 0.06em !important; padding: 9px 22px 7px; }
+    #mobile-menu a.mobile-order { font-size: 26px; padding: 10px 28px 7px; margin-bottom: 10px; }
   </style>
 </head>
 <body>
@@ -2382,11 +2400,11 @@ Ni bestämmer anledningen - vi fixar resten.</div>
         innerHTML:`
         <span style="opacity:.3;letter-spacing:.2em;font-size:9px;margin-right:4px">REDIGERA</span>
         <span style="opacity:.55;margin-right:2px">Text</span>
-        ${['#F5F0E8','#2C2A22','#3A4E28','#B85C38','#6B7D4A','#C4A882'].map(c=>`
+        ${['#F5F0E8','#2C2A22','#3A4E28','#96140f','#6B7D4A','#C4A882'].map(c=>`
           <button data-tc="${c}" title="${c}" style="width:20px;height:20px;background:${c};border:1.5px solid rgba(255,255,255,.18);border-radius:3px;cursor:pointer;padding:0;flex-shrink:0"></button>`).join('')}
         <span style="opacity:.2;margin:0 4px">|</span>
         <span style="opacity:.55;margin-right:2px">Bakgrund</span>
-        ${['#F5F0E8','#2C2A22','#3A4E28','#B85C38','#6B7D4A','#C4A882','transparent'].map(c=>`
+        ${['#F5F0E8','#2C2A22','#3A4E28','#96140f','#6B7D4A','#C4A882','transparent'].map(c=>`
           <button data-bc="${c}" title="${c}" style="width:20px;height:20px;background:${c==='transparent'?'none':c};border:1.5px solid rgba(255,255,255,.18);border-radius:3px;cursor:pointer;padding:0;flex-shrink:0;${c==='transparent'?'background:repeating-linear-gradient(45deg,#555 0,#555 3px,#333 3px,#333 6px)':''}" ${c==='transparent'?'title="Ingen bakgrund"':''}></button>`).join('')}
         <div style="display:flex;align-items:center;gap:4px">
           <span style="opacity:.55">Storlek</span>
@@ -2404,7 +2422,7 @@ Ni bestämmer anledningen - vi fixar resten.</div>
         <div style="flex:1"></div>
         <button id="zt-vbtn" style="background:#3A4E28;color:#F5F0E8;border:none;padding:8px 15px;cursor:pointer;font-family:inherit;font-size:10px;letter-spacing:.12em;border-radius:2px">🎨 Varumärkesfärger</button>
         <button id="zt-pub" style="background:#F5F0E8;color:#2C2A22;border:none;padding:8px 18px;cursor:pointer;font-family:inherit;font-size:10px;letter-spacing:.12em;font-weight:600;border-radius:2px">↑ Publicera ändringar</button>
-        <button id="zt-rst" style="background:#B85C38;color:#F5F0E8;border:none;padding:8px 15px;cursor:pointer;font-family:inherit;font-size:10px;letter-spacing:.12em;border-radius:2px">↩ Återställ allt</button>
+        <button id="zt-rst" style="background:#96140f;color:#F5F0E8;border:none;padding:8px 15px;cursor:pointer;font-family:inherit;font-size:10px;letter-spacing:.12em;border-radius:2px">↩ Återställ allt</button>
         <button id="zt-x" style="border:1px solid rgba(255,255,255,.2);background:none;color:#F5F0E8;padding:8px 15px;cursor:pointer;font-family:inherit;font-size:10px;letter-spacing:.12em;border-radius:2px">Klar ✕</button>`
       });
       document.body.appendChild(bar);
@@ -2440,7 +2458,7 @@ Ni bestämmer anledningen - vi fixar resten.</div>
       // Hover-highlight i redigeringsläget
       const hst = document.createElement('style');
       hst.textContent = `
-        body.zt-on *:not(#zt-bar):not(#zt-bar *):not(#zt-cp):not(#zt-cp *):not(#zt-tog):hover{outline:1px dashed rgba(184,92,56,.5)!important;outline-offset:2px;cursor:pointer!important}
+        body.zt-on *:not(#zt-bar):not(#zt-bar *):not(#zt-cp):not(#zt-cp *):not(#zt-tog):hover{outline:1px dashed rgba(150, 20, 15,.5)!important;outline-offset:2px;cursor:pointer!important}
         body.zt-on #nav{top:52px}
         body.zt-on #mobile-menu{top:104px}
       `;
@@ -2464,7 +2482,7 @@ Ni bestämmer anledningen - vi fixar resten.</div>
         if(sel&&sel!==el) desel();
         sel=el;
         applyEl(el);
-        el.style.outline='2px solid #B85C38';
+        el.style.outline='2px solid #96140f';
         el.style.outlineOffset='3px';
         const img=el.tagName==='IMG';
         const cs=getComputedStyle(el);
@@ -2616,14 +2634,14 @@ Ni bestämmer anledningen - vi fixar resten.</div>
       bst.textContent = `
         .zt-zone{display:none;text-align:center;padding:6px 0}
         body.zt-on .zt-zone{display:block}
-        .zt-add-btn{background:none;color:rgba(184,92,56,.6);border:1px dashed rgba(184,92,56,.35);padding:5px 22px;cursor:pointer;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:9px;letter-spacing:.18em;border-radius:2px;transition:all .2s}
-        .zt-add-btn:hover{background:rgba(184,92,56,.1);color:#B85C38;border-color:#B85C38}
+        .zt-add-btn{background:none;color:rgba(150, 20, 15,.6);border:1px dashed rgba(150, 20, 15,.35);padding:5px 22px;cursor:pointer;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:9px;letter-spacing:.18em;border-radius:2px;transition:all .2s}
+        .zt-add-btn:hover{background:rgba(150, 20, 15,.1);color:#96140f;border-color:#96140f}
         .zt-picker{display:flex;gap:8px;justify-content:center;padding:8px}
         .zt-picker button{background:#2C2A22;color:#F5F0E8;border:none;padding:7px 18px;cursor:pointer;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:9px;letter-spacing:.14em;border-radius:2px}
         .zt-picker .zt-px{background:none;border:1px solid rgba(255,255,255,.25);color:#aaa}
         [data-zt-block]{position:relative}
-        body.zt-on [data-zt-block]{outline:1px dashed rgba(184,92,56,.35);outline-offset:2px}
-        .zt-del{position:absolute;top:8px;right:8px;background:#B85C38;color:white;border:none;padding:5px 12px;cursor:pointer;font-size:9px;letter-spacing:.12em;border-radius:2px;display:none;font-family:'Hanken Grotesk',system-ui,sans-serif;z-index:100}
+        body.zt-on [data-zt-block]{outline:1px dashed rgba(150, 20, 15,.35);outline-offset:2px}
+        .zt-del{position:absolute;top:8px;right:8px;background:#96140f;color:white;border:none;padding:5px 12px;cursor:pointer;font-size:9px;letter-spacing:.12em;border-radius:2px;display:none;font-family:'Hanken Grotesk',system-ui,sans-serif;z-index:100}
         body.zt-on [data-zt-block]:hover .zt-del{display:block}
       `;
       document.head.appendChild(bst);

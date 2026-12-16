@@ -21,7 +21,7 @@
   <link rel="canonical" href="https://zazha.se/meny.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Hanken+Grotesk:wght@300;400;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Hanken+Grotesk:wght@300;400;700;800&display=swap">
 
   <meta property="og:type"        content="website">
   <meta property="og:url"         content="https://zazha.se/meny.html">
@@ -177,7 +177,7 @@
       --cream:      #F5F0E8;
       --charcoal:   #2C2A22;
       --olive:      #3A4E28;
-      --terracotta: #B85C38;
+      --terracotta: #96140f;
       --sage:       #6B7D4A;
       --sand:       #C4A882;
       --serif: 'Cormorant Garamond', Georgia, serif;
@@ -456,7 +456,7 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--terracotta);
-      border-bottom: 1px solid rgba(184,92,56,0.45);
+      border-bottom: 1px solid rgba(150, 20, 15,0.45);
       padding-bottom: 3px;
       transition: border-color 0.2s, color 0.2s, transform 0.2s ease;
     }
@@ -519,7 +519,7 @@
       letter-spacing: 0.04em;
       margin-bottom: 20px;
       padding-bottom: 12px;
-      border-bottom: 1px solid rgba(184,92,56,0.3);
+      border-bottom: 1px solid rgba(150, 20, 15,0.3);
     }
     .meny-cat h4 {
       font-family: var(--sans);
@@ -729,6 +729,8 @@
       .meny-full-section, #meny-galleri, #happy-hour { padding-top: 28px; padding-bottom: 28px; }
       .meny-section { padding-top: 20px; padding-bottom: 20px; }
     }
+    /* Röd text på mörk bakgrund: ljusare rött så den går att läsa */
+    .meny-section-eyebrow, .meny-full-eyebrow, .meny-heading-sub, .meny-item-price, .meny-cat h3, .meny-cat h4, .meny-section-link, .meny-lunch-deal-price { color: #e5554a; }
   </style>
 </head>
 <body>
@@ -1276,7 +1278,7 @@
       <span style="opacity:.4">Skift+klick på bild = ta bort</span>
       <div style="flex:1"></div>
       <button id="zt-pub" style="background:#F5F0E8;color:#2C2A22;border:none;padding:8px 18px;cursor:pointer;font-weight:600;letter-spacing:.1em;border-radius:2px">↑ Publicera ändringar</button>
-      <button id="zt-rst" style="background:#B85C38;color:#F5F0E8;border:none;padding:8px 15px;cursor:pointer;letter-spacing:.1em;border-radius:2px">↩ Återställ allt</button>
+      <button id="zt-rst" style="background:#96140f;color:#F5F0E8;border:none;padding:8px 15px;cursor:pointer;letter-spacing:.1em;border-radius:2px">↩ Återställ allt</button>
       <button id="zt-x" style="border:1px solid rgba(255,255,255,.2);background:none;color:#F5F0E8;padding:8px 15px;cursor:pointer;letter-spacing:.1em;border-radius:2px">Klar ✕</button>`;
     document.body.appendChild(bar);
 
@@ -1288,7 +1290,7 @@
 
     const hoverStyle = document.createElement('style');
     hoverStyle.textContent = `
-      body.zt-on [data-edit-id]:hover, body.zt-on .meny-section-img:hover { outline:1px dashed rgba(184,92,56,.6)!important; outline-offset:2px; cursor:pointer!important; }
+      body.zt-on [data-edit-id]:hover, body.zt-on .meny-section-img:hover { outline:1px dashed rgba(150, 20, 15,.6)!important; outline-offset:2px; cursor:pointer!important; }
       body.zt-on #nav { top:52px; }
     `;
     document.head.appendChild(hoverStyle);
@@ -1316,7 +1318,7 @@
     function selectEl(el) {
       if (sel && sel !== el) desel();
       sel = el;
-      el.style.outline = '2px solid #B85C38';
+      el.style.outline = '2px solid #96140f';
       el.style.outlineOffset = '3px';
       el.contentEditable = 'true';
       el.focus();
