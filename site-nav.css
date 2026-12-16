@@ -301,3 +301,14 @@
   transition: transform 0.2s ease, background 0.2s ease;
 }
 .order-cta:hover { background: #8f3a20; transform: rotate(0deg) scale(1.04); }
+
+/* Beställ & hämta — först i mobilmenyn */
+#mobile-menu a.mobile-order { background: #B85C38; color: #F5F0E8; padding: 12px 30px; border: 2px solid #2C2A22; transform: rotate(-2deg); box-shadow: 3px 3px 0 rgba(0,0,0,0.5); font-size: 22px; margin-bottom: 6px; }
+#mobile-menu a.mobile-order:hover { color: #F5F0E8; background: #8f3a20; }
+
+/* Smala datorskärmar: få plats med Beställ & hämta utan radbrytning */
+@media (min-width: 901px) and (max-width: 1180px) {
+  #nav .nav-links { gap: 20px; }
+  #nav .nav-links a { white-space: nowrap; }
+  #nav .nav-links li.nav-boka { display: none; }
+}

@@ -44,7 +44,7 @@ import {
 } from "./loco.js";
 
 const ADDRESS = "Medborgarplatsen 3";
-const PHONE = "08\u2011641\u00a088\u00a005"; // hårt bindestreck och blanksteg: numret bryts aldrig
+const PHONE = "073\u2011064\u00a000\u00a029"; // hårt bindestreck och blanksteg: numret bryts aldrig
 const root = document.getElementById("order");
 
 let menu = null;
@@ -812,7 +812,7 @@ function showDone(receipt, pickup, sum) {
         h("img", { class: "poster-cat", src: "images/bestall-katt.webp", alt: "", width: 660, height: 516 }),
         h("p", { class: "poster-title" }, "Tack!"),
         h("h2", { style: "margin-top:18px" }, `Hämtas ${pickup}`),
-        h("p", {}, `Betalt: ${formatPrice(sum)}. Hämta på ${ADDRESS}. Frågor? Ring `, h("a", { href: "tel:+4686418805" }, PHONE), "."),
+        h("p", {}, `Betalt: ${formatPrice(sum)}. Hämta på ${ADDRESS}. Frågor? Ring `, h("a", { href: "tel:+46730640029" }, PHONE), "."),
         receipt.html && h("iframe", { title: "Kvitto", sandbox: "", srcdoc: receipt.html }),
       ),
     ),

@@ -425,6 +425,29 @@
     .ticker-track span::after { content: '✦'; margin: 0 26px; font-size: 12px; opacity: 0.8; }
     @keyframes zz-marquee { to { transform: translateX(-50%); } }
 
+    /* Beställ & hämta — stor knapp först på videon */
+    .hero-order {
+      display: inline-block; margin-bottom: 22px; padding: 18px 44px;
+      background: var(--terracotta); color: var(--cream); border: 2px solid var(--charcoal);
+      font-family: var(--sans); font-weight: 800; font-size: 16px; letter-spacing: 0.16em; text-transform: uppercase;
+      transform: rotate(-2deg); box-shadow: 4px 4px 0 rgba(0,0,0,0.55);
+      transition: transform 0.2s ease, background 0.2s ease;
+      animation: zz-rise 1s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .hero-order:hover { background: #8f3a20; transform: rotate(0deg) scale(1.04); }
+    @media (max-width: 900px) { .hero-order { font-size: 14px; padding: 16px 34px; } }
+
+    /* Beställ & hämta — först i mobilmenyn */
+    #mobile-menu a.mobile-order { background: #B85C38; color: #F5F0E8; padding: 12px 30px; border: 2px solid #2C2A22; transform: rotate(-2deg); box-shadow: 3px 3px 0 rgba(0,0,0,0.5); font-size: 22px; margin-bottom: 6px; }
+    #mobile-menu a.mobile-order:hover { color: #F5F0E8; background: #8f3a20; }
+
+/* Smala datorskärmar: få plats med Beställ & hämta utan radbrytning */
+    @media (min-width: 901px) and (max-width: 1180px) {
+      #nav .nav-links { gap: 20px; }
+      #nav .nav-links a { white-space: nowrap; }
+      #nav .nav-links li.nav-boka { display: none; }
+    }
+
     /* Scrollpil i videon */
     .hero-scroll {
       position: absolute; left: 50%; bottom: 18px; z-index: 2; translate: -50% 0;
@@ -1733,7 +1756,8 @@
       <li><a href="catering.html">Catering</a></li>
       <li><a href="#events">Events</a></li>
       <li><a href="#hitta-oss">Kontakt</a></li>
-      <li><a href="#boka" class="nav-cta">Boka bord</a></li>
+      <li class="nav-boka"><a href="#boka">Boka bord</a></li>
+      <li><a href="bestall.html" class="nav-cta">Beställ &amp; hämta</a></li>
     </ul>
 
     <button class="nav-hamburger" id="hamburger" aria-label="Öppna meny" aria-expanded="false">
@@ -1746,6 +1770,7 @@
   ============================================================ -->
   <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Meny">
     <button id="menu-close" aria-label="Stäng meny">stäng ✕</button>
+    <a href="bestall.html" class="mobile-order">Beställ &amp; hämta</a>
     <a href="#concept">Om oss</a>
     <a href="zazha-in-action.html">ZAZHA in Action</a>
     <a href="meny.html">Meny</a>
@@ -1774,6 +1799,7 @@
     </video>
     <div class="hero-backdrop"></div>
     <div class="hero-content">
+      <a href="bestall.html" class="hero-order">Beställ &amp; hämta</a>
       <h1 class="hero-tagline">Asiatisk bistro &amp; bar på Medis</h1>
       <p class="hero-sub" data-edit-id="hero-sub">MEDBORGARPLATSEN 3, SÖDERMALM, STOCKHOLM</p>
       <a href="#hitta-oss" class="hero-hours" data-edit-id="hero-btn" aria-label="Öppettider — till vägbeskrivning">
